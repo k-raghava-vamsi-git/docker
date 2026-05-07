@@ -1,0 +1,9 @@
+CREATE DATABASE IF NOT EXISTS my_db;
+
+USE my_db;
+
+CREATE TABLE IF NOT EXISTS city (
+    city VARCHAR(255) NOT NULL,
+    country VARCHAR(255) NOT NULL,
+    population INT NOT NULL
+);

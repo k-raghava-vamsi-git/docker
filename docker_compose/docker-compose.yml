@@ -1,0 +1,36 @@
+# Use postgres/example user/password credentials
+services:
+  my_pgs_db:
+    image: postgres:14.22
+    restart: always
+    # set shared memory limit when using docker compose
+    shm_size: 128mb
+    # or set shared memory limit when deploy via swarm stack
+    environment:
+      POSTGRES_PASSWORD: welcome123
+      POSTGRES_DB: my_pgs_db
+      POSTGRES_USER: postgres
+                  
+    ports:
+      - 5444:5432
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - pg_data:/var/lib/postgresql/data
+
+  my_web_app:
+    build: web_app/.    
+    container_name: my_web_app
+    restart: always
+    depends_on:
+      my_pgs_db:
+        condition: service_healthy
+    ports:
+      - "5000:5000"        
+volumes:
+  pg_data:

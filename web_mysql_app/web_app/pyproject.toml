@@ -1,0 +1,12 @@
+[project]
+name = "web-app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "Flask>=3.0",
+    "mysql-connector-python>=8.0",
+    "pymysql",
+    "cryptography"
+]
